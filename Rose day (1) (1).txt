@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Delivery...</title>
+    <style>
+        body {
+            background-color: #fff5f5;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+        #container {
+            padding: 20px;
+        }
+        h1 { color: #d63384; }
+        .rose-btn {
+            background-color: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            position: absolute;
+        }
+        #message {
+            display: none;
+            animation: fadeIn 2s;
+        }
+        .big-rose { font-size: 100px; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div id="container">
+    <div id="game-zone">
+        <h1 id="headline">You've received a delivery!</h1>
+        <p id="subtext">Click the button to accept your Rose 🌹</p>
+        <button class="rose-btn" id="runBtn" onmouseover="moveButton()">Accept Rose</button>
+    </div>
+
+    <div id="message">
+        <div class="big-rose">🌹</div>
+        <h1>Happy Rose Day!</h1>
+        <p>I was going to get you a real rose, but I didn't want to make the other flowers jealous of your beauty. (Also, this one never wilts!)</p>
+        <p><strong>Stay thorny, but sweet.</strong></p>
+    </div>
+</div>
+
+<script>
+    let escapes = 0;
+    const btn = document.getElementById('runBtn');
+    
+    function moveButton() {
+        if (escapes < 5) {
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+            escapes++;
+        } else {
+            btn.innerText = "Okay, fine! Click me! ❤️";
+            btn.style.position = "static";
+            btn.onmouseover = null;
+        }
+    }
+
+    btn.onclick = function() {
+        document.getElementById('game-zone').style.display = 'none';
+        document.getElementById('message').style.display = 'block';
+        document.body.style.backgroundColor = '#ffe3e3';
+    };
+</script>
+
+</body>
+</html>
